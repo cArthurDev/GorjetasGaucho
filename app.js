@@ -5,8 +5,7 @@ import {
 import {
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY,
-  ADMIN_USER,
-  ADMIN_PASSWORD,
+  ADMIN_USERS,
   CALLS_API_URL
 } from './config.js';
 
@@ -726,12 +725,15 @@ function initAdmin() {
         );
 
 
-      if (
-        values.username ===
-          ADMIN_USER &&
-        values.password ===
-          ADMIN_PASSWORD
-      ) {
+      const isValidAdmin =
+        ADMIN_USERS.some(
+          (admin) =>
+            values.username === admin.username &&
+            values.password === admin.password
+        );
+
+
+      if (isValidAdmin) {
 
         sessionStorage.setItem(
           'gaucho_admin',
