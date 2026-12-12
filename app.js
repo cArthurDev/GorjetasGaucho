@@ -2552,7 +2552,7 @@ function switchTab(
   ) {
 
     title =
-      'Corrida Gaúcha';
+      'Corrida do Cassiano';
 
   }
 
