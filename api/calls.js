@@ -1,4 +1,4 @@
-// Vercel Serverless Function: https://gorjetas-gaucho.vercel.app/api/calls
+// Vercel Serverless Function for the chat calls API
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ucojydxwmeewbumhzwkq.supabase.co';
 // A publishable key já é pública e está no config.js do site.
 // Use a service role apenas se você ativar RLS para esta tabela no futuro.

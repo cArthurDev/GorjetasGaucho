@@ -701,7 +701,7 @@ function initAdmin() {
 
   if (
     sessionStorage.getItem(
-      'gaucho_admin'
+      'cassiano_admin'
     ) === 'true'
   ) {
 
@@ -736,7 +736,7 @@ function initAdmin() {
       if (isValidAdmin) {
 
         sessionStorage.setItem(
-          'gaucho_admin',
+          'cassiano_admin',
           'true'
         );
 
@@ -764,7 +764,7 @@ function initAdmin() {
       () => {
 
         sessionStorage.removeItem(
-          'gaucho_admin'
+          'cassiano_admin'
         );
 
         location.reload();
@@ -883,10 +883,11 @@ async function showDashboard() {
    CALL DO CHAT
 ========================================================= */
 
-const CHAT_CALL_STORAGE_KEY = 'gaucho_chat_calls';
-const CHAT_CALL_HISTORY_STORAGE_KEY = 'gaucho_chat_call_history';
+const CHAT_CALL_STORAGE_KEY = 'cassiano_chat_calls';
+const CHAT_CALL_HISTORY_STORAGE_KEY = 'cassiano_chat_call_history';
 const FEATURED_CHAT_CALL_USERS = new Set(['arthur souza', 'carthurdevv']);
 const RED_FEATURED_MEMBER_USERS = new Set(['lucaskekznsi', 'lucaskekzi', '98samuel1998']);
+const PINK_FEATURED_MEMBER_USERS = new Set(['menina_menina']);
 let chatCallsRealtimeChannel;
 let chatCallsSyncTimer;
 
@@ -899,6 +900,9 @@ const isFeaturedMember = (member) =>
 
 const isRedFeaturedMember = (member) =>
   RED_FEATURED_MEMBER_USERS.has(String(member?.twitch_nick || '').trim().toLowerCase());
+
+const isPinkFeaturedMember = (member) =>
+  PINK_FEATURED_MEMBER_USERS.has(String(member?.twitch_nick || '').trim().toLowerCase());
 
 function scheduleChatCallsSync() {
   clearTimeout(chatCallsSyncTimer);
@@ -1371,8 +1375,8 @@ function renderAll() {
    BATALHA DE SLOTS
 ========================================================= */
 
-const SLOTS_BATTLE_STORAGE_KEY = 'gaucho_slots_battle_entries';
-const SLOTS_BATTLE_SETTINGS_KEY = 'gaucho_slots_battle_settings';
+const SLOTS_BATTLE_STORAGE_KEY = 'cassiano_slots_battle_entries';
+const SLOTS_BATTLE_SETTINGS_KEY = 'cassiano_slots_battle_settings';
 
 function loadSlotsBattleEntries() {
   try {
@@ -1670,7 +1674,7 @@ function renderMembers() {
           .map(
             (member) => `
 
-              <article class="member-card${isFeaturedMember(member) ? ' featured-member' : ''}${isRedFeaturedMember(member) ? ' featured-member-red' : ''}">
+              <article class="member-card${isFeaturedMember(member) ? ' featured-member' : ''}${isRedFeaturedMember(member) ? ' featured-member-red' : ''}${isPinkFeaturedMember(member) ? ' featured-member-pink' : ''}">
 
                 <div class="member-top">
 
@@ -2520,7 +2524,7 @@ function switchTab(
   ) {
 
     title =
-      'Cash Gaúcho';
+      'Cash Cassiano';
 
   }
 
@@ -2605,7 +2609,7 @@ function injectCasinoStyles() {
 
   style.textContent = `
 
-    #gaucho-casino-overlay {
+    #cassiano-casino-overlay {
 
       position: fixed;
 
@@ -2644,7 +2648,7 @@ function injectCasinoStyles() {
     }
 
 
-    #gaucho-casino-overlay.active {
+    #cassiano-casino-overlay.active {
 
       opacity: 1;
 
@@ -2655,7 +2659,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-box {
+    .cassiano-casino-box {
 
       position: relative;
 
@@ -2700,8 +2704,8 @@ function injectCasinoStyles() {
     }
 
 
-    #gaucho-casino-overlay.active
-    .gaucho-casino-box {
+    #cassiano-casino-overlay.active
+    .cassiano-casino-box {
 
       transform:
         scale(1)
@@ -2710,7 +2714,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-border {
+    .cassiano-casino-border {
 
       position: absolute;
 
@@ -2751,7 +2755,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-label {
+    .cassiano-casino-label {
 
       position: relative;
 
@@ -2768,7 +2772,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-title {
+    .cassiano-casino-title {
 
       position: relative;
 
@@ -2815,7 +2819,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-subtitle {
+    .cassiano-casino-subtitle {
 
       color:
         rgba(255,255,255,.75);
@@ -2827,7 +2831,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-reels {
+    .cassiano-reels {
 
       position: relative;
 
@@ -2842,7 +2846,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-reel {
+    .cassiano-reel {
 
       width: 105px;
 
@@ -2874,7 +2878,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-reel.spinning {
+    .cassiano-reel.spinning {
 
       animation:
         reelShake
@@ -2905,7 +2909,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-reel.winner {
+    .cassiano-reel.winner {
 
       animation:
         winnerPop
@@ -2937,7 +2941,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-amount {
+    .cassiano-casino-amount {
 
       display: inline-block;
 
@@ -2964,7 +2968,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-member {
+    .cassiano-casino-member {
 
       margin-top: 15px;
 
@@ -2977,7 +2981,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-status {
+    .cassiano-casino-status {
 
       margin-top: 14px;
 
@@ -2991,7 +2995,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-status.success {
+    .cassiano-casino-status.success {
 
       color: #62ff87;
 
@@ -3004,7 +3008,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-casino-status.error {
+    .cassiano-casino-status.error {
 
       color: #ff5555;
 
@@ -3013,7 +3017,7 @@ function injectCasinoStyles() {
     }
 
 
-    .gaucho-coin {
+    .cassiano-coin {
 
       position: absolute;
 
@@ -3061,7 +3065,7 @@ function injectCasinoStyles() {
 
     @media(max-width:600px) {
 
-      .gaucho-reel {
+      .cassiano-reel {
 
         width: 82px;
 
@@ -3072,7 +3076,7 @@ function injectCasinoStyles() {
       }
 
 
-      .gaucho-casino-box {
+      .cassiano-casino-box {
 
         padding:
           30px 15px;
@@ -3080,7 +3084,7 @@ function injectCasinoStyles() {
       }
 
 
-      .gaucho-casino-label {
+      .cassiano-casino-label {
 
         font-size: 10px;
 
@@ -3114,7 +3118,7 @@ function createCasinoOverlay(
 
   const oldOverlay =
     document.getElementById(
-      'gaucho-casino-overlay'
+      'cassiano-casino-overlay'
     );
 
 
@@ -3132,7 +3136,7 @@ function createCasinoOverlay(
 
 
   overlay.id =
-    'gaucho-casino-overlay';
+    'cassiano-casino-overlay';
 
 
   overlay.setAttribute(
@@ -3143,52 +3147,52 @@ function createCasinoOverlay(
 
   overlay.innerHTML = `
 
-    <div class="gaucho-casino-box">
+    <div class="cassiano-casino-box">
 
       <div
-        class="gaucho-casino-border"
+        class="cassiano-casino-border"
       ></div>
 
 
-      <div class="gaucho-casino-label">
+      <div class="cassiano-casino-label">
 
-        🎰 GORJETA DO GAÚCHO 🎰
+        🎰 GORJETAS DO CASSIANO 🎰
 
       </div>
 
 
-      <div class="gaucho-casino-title">
+      <div class="cassiano-casino-title">
 
         JACKPOT!
 
       </div>
 
 
-      <div class="gaucho-casino-subtitle">
+      <div class="cassiano-casino-subtitle">
 
         Preparando sua gorjeta...
 
       </div>
 
 
-      <div class="gaucho-reels">
+      <div class="cassiano-reels">
 
-        <div class="gaucho-reel spinning">
+        <div class="cassiano-reel spinning">
           💰
         </div>
 
-        <div class="gaucho-reel spinning">
+        <div class="cassiano-reel spinning">
           💎
         </div>
 
-        <div class="gaucho-reel spinning">
+        <div class="cassiano-reel spinning">
           7️⃣
         </div>
 
       </div>
 
 
-      <div class="gaucho-casino-amount">
+      <div class="cassiano-casino-amount">
 
         R$ ${Number(amount)
           .toFixed(2)
@@ -3197,7 +3201,7 @@ function createCasinoOverlay(
       </div>
 
 
-      <div class="gaucho-casino-member">
+      <div class="cassiano-casino-member">
 
         ✦ ${escapeHtml(
           member.full_name
@@ -3206,7 +3210,7 @@ function createCasinoOverlay(
       </div>
 
 
-      <div class="gaucho-casino-status">
+      <div class="cassiano-casino-status">
 
         🎰 Girando...
 
@@ -3236,7 +3240,7 @@ function createCasinoCoins(
 
   const box =
     overlay.querySelector(
-      '.gaucho-casino-box'
+      '.cassiano-casino-box'
     );
 
 
@@ -3245,7 +3249,7 @@ function createCasinoCoins(
 
   box
     .querySelectorAll(
-      '.gaucho-coin'
+      '.cassiano-coin'
     )
     .forEach(
       (coin) =>
@@ -3275,7 +3279,7 @@ function createCasinoCoins(
 
 
     coin.className =
-      'gaucho-coin';
+      'cassiano-coin';
 
 
     coin.textContent =
@@ -3423,19 +3427,19 @@ async function playCasinoTipAnimation(
 
     const reels =
       overlay.querySelectorAll(
-        '.gaucho-reel'
+        '.cassiano-reel'
       );
 
 
     const subtitle =
       overlay.querySelector(
-        '.gaucho-casino-subtitle'
+        '.cassiano-casino-subtitle'
       );
 
 
     const status =
       overlay.querySelector(
-        '.gaucho-casino-status'
+        '.cassiano-casino-status'
       );
 
 
@@ -3632,7 +3636,7 @@ async function playCasinoTipAnimation(
 
       const status =
         overlay.querySelector(
-          '.gaucho-casino-status'
+          '.cassiano-casino-status'
         );
 
 
@@ -4056,11 +4060,11 @@ function showDashboardMessage(
 
 
   window.clearTimeout(
-    window.gauchoMessage
+    window.cassianoMessage
   );
 
 
-  window.gauchoMessage =
+  window.cassianoMessage =
     window.setTimeout(
       () => {
 
